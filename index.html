@@ -1323,26 +1323,6 @@
         </div>
     </div>
 
-    <!-- Install App Prompt -->
-    <div class="install-prompt" id="installPrompt">
-        <button class="install-prompt-close" onclick="dismissInstall()">&times;</button>
-        <div class="install-prompt-header">
-            <img src="bakery.jpg" alt="Logo" class="install-prompt-logo" onerror="this.style.display='none'">
-            <div class="install-prompt-info">
-                <h4>What the Loaf?!</h4>
-                <p>Install app for faster ordering</p>
-            </div>
-        </div>
-        <div class="install-prompt-btns">
-            <button class="install-accept" onclick="handleInstall()">Install</button>
-            <button class="install-dismiss" onclick="dismissInstall()">Not now</button>
-        </div>
-        <div class="install-prompt-steps" id="installSteps">
-            <p><strong>How to install:</strong></p>
-            <p id="installInstruction"></p>
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer>
         <p class="footer-brand">What the Loaf?!</p>
@@ -1756,75 +1736,10 @@
         // Initialize
         setMinDate();
 
-        // Register Service Worker for PWA
+        // Register Service Worker
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js')
-                    .then(reg => console.log('Service Worker registered'))
-                    .catch(err => console.log('Service Worker failed:', err));
-            });
+            navigator.serviceWorker.register('sw.js');
         }
-
-        // PWA Install Prompt
-        let deferredPrompt;
-        let installDismissed = sessionStorage.getItem('installDismissed');
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            if (!installDismissed) {
-                setTimeout(() => {
-                    document.getElementById('installPrompt').classList.add('show');
-                }, 3000);
-            }
-        });
-
-        // If browser doesn't support beforeinstallprompt, show manual instructions
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                if (!deferredPrompt && !installDismissed && !window.matchMedia('(display-mode: standalone)').matches) {
-                    document.getElementById('installPrompt').classList.add('show');
-                    document.getElementById('installInstruction').textContent = getManualInstallText();
-                    document.getElementById('installSteps').classList.add('show');
-                }
-            }, 3000);
-        });
-
-        function getManualInstallText() {
-            const isAndroid = /android/i.test(navigator.userAgent);
-            const isIOS = /iphone|ipad/i.test(navigator.userAgent);
-            const isEdge = /Edg/i.test(navigator.userAgent);
-
-            if (isAndroid) return 'Tap the 3 dots menu → "Install app" or "Add to Home screen"';
-            if (isIOS) return 'Tap the Share button (square with arrow) → "Add to Home Screen"';
-            if (isEdge) return 'Click 3 dots → "Apps" → "Install this site as an app"';
-            return 'Click the 3 dots menu → "Install What the Loaf?!" or look for the install icon in the address bar';
-        }
-
-        function handleInstall() {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt.userChoice.then((choiceResult) => {
-                    if (choiceResult.outcome === 'accepted') {
-                        document.getElementById('installPrompt').classList.remove('show');
-                    }
-                    deferredPrompt = null;
-                });
-            } else {
-                document.getElementById('installSteps').classList.toggle('show');
-            }
-        }
-
-        function dismissInstall() {
-            document.getElementById('installPrompt').classList.remove('show');
-            installDismissed = true;
-            sessionStorage.setItem('installDismissed', 'true');
-        }
-
-        window.addEventListener('appinstalled', () => {
-            document.getElementById('installPrompt').classList.remove('show');
-            deferredPrompt = null;
-        });
     </script>
 </body>
 </html>
