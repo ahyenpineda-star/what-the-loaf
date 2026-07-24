@@ -800,6 +800,89 @@
             font-size: 0.95rem;
         }
 
+        /* Order Layout */
+        .order-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Quick Add Card */
+        .quick-add-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        .quick-add-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .quick-add-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: #fff;
+            border-radius: 12px;
+            border: 2px solid #E0D5CC;
+            transition: all 0.2s ease;
+        }
+
+        .quick-add-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .quick-add-emoji {
+            font-size: 1.8rem;
+        }
+
+        .quick-add-info {
+            flex: 1;
+        }
+
+        .quick-add-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .quick-add-price {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .quick-add-btn {
+            padding: 8px 16px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .quick-add-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .quick-add-btn:active {
+            transform: scale(0.95);
+        }
+
+        .quick-add-btn.added {
+            background: #4CAF50;
+        }
+
         /* Loading overlay */
         .loading-overlay {
             display: none;
@@ -972,10 +1055,58 @@
         <h2 class="section-title">Place Your Advance Order</h2>
         <p class="section-subtitle">Complete the form below to reserve your freshly baked goods</p>
 
-        <div class="order-container">
-            <!-- Order Form -->
-            <div class="order-form-card">
-                <h3 class="form-title">📋 Your Details</h3>
+        <div class="order-layout">
+            <!-- Quick Add Menu -->
+            <div class="quick-add-card">
+                <h3 class="form-title">🛒 Quick Add Items</h3>
+                <div class="quick-add-list">
+                    <div class="quick-add-item">
+                        <span class="quick-add-emoji">🍞</span>
+                        <div class="quick-add-info">
+                            <div class="quick-add-name">Chicken Asado Roll</div>
+                            <div class="quick-add-price">₱110/box (6 pcs)</div>
+                        </div>
+                        <button class="quick-add-btn" onclick="quickAdd('chicken-asado')">+ Add</button>
+                    </div>
+                    <div class="quick-add-item">
+                        <span class="quick-add-emoji">🧀</span>
+                        <div class="quick-add-info">
+                            <div class="quick-add-name">Cheese Bread</div>
+                            <div class="quick-add-price">₱100/box</div>
+                        </div>
+                        <button class="quick-add-btn" onclick="quickAdd('cheese-bread')">+ Add</button>
+                    </div>
+                    <div class="quick-add-item">
+                        <span class="quick-add-emoji">🥩</span>
+                        <div class="quick-add-info">
+                            <div class="quick-add-name">Pork Floss Bun</div>
+                            <div class="quick-add-price">₱110/box (5 pcs)</div>
+                        </div>
+                        <button class="quick-add-btn" onclick="quickAdd('pork-floss')">+ Add</button>
+                    </div>
+                    <div class="quick-add-item">
+                        <span class="quick-add-emoji">🍩</span>
+                        <div class="quick-add-info">
+                            <div class="quick-add-name">Milky Chizy Donut</div>
+                            <div class="quick-add-price">₱100/box (10 pcs)</div>
+                        </div>
+                        <button class="quick-add-btn" onclick="quickAdd('milky-donut')">+ Add</button>
+                    </div>
+                    <div class="quick-add-item">
+                        <span class="quick-add-emoji">✨</span>
+                        <div class="quick-add-info">
+                            <div class="quick-add-name">Cinnamon Sugar Chizy Donut</div>
+                            <div class="quick-add-price">₱100/box</div>
+                        </div>
+                        <button class="quick-add-btn" onclick="quickAdd('cinnamon-donut')">+ Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-container">
+                <!-- Order Form -->
+                <div class="order-form-card">
+                    <h3 class="form-title">📋 Your Details</h3>
 
                 <div class="form-group">
                     <label for="customerName">Full Name *</label>
@@ -1039,6 +1170,7 @@
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     </section>
 
@@ -1451,6 +1583,31 @@
             showSection('menu');
             document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.nav-tab')[0].classList.add('active');
+        }
+
+        // Quick add from order page
+        function quickAdd(itemId) {
+            if (cart[itemId]) {
+                cart[itemId].qty += 1;
+            } else {
+                cart[itemId] = {
+                    ...menuItems[itemId],
+                    qty: 1
+                };
+            }
+
+            updateBadge();
+            renderCart();
+
+            // Button feedback
+            const btn = event.target;
+            const originalText = btn.textContent;
+            btn.textContent = '✓ Added';
+            btn.classList.add('added');
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.classList.remove('added');
+            }, 1000);
         }
 
         // Initialize
