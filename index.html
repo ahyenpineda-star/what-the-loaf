@@ -929,6 +929,121 @@
             color: var(--primary);
             font-size: 1.1rem;
         }
+
+        /* Install App Prompt */
+        .install-prompt {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -8px 40px rgba(0,0,0,0.2);
+            z-index: 3000;
+            padding: 25px 25px 30px;
+            animation: slideUp 0.5s ease;
+        }
+
+        .install-prompt.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .install-prompt-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .install-prompt-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            border: 2px solid #E0D5CC;
+            object-fit: cover;
+            background: var(--cream);
+        }
+
+        .install-prompt-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        .install-prompt-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .install-prompt-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .install-prompt-btns button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .install-accept {
+            background: var(--gradient);
+            color: #fff;
+        }
+
+        .install-accept:hover {
+            transform: scale(1.02);
+        }
+
+        .install-dismiss {
+            background: #E0D5CC;
+            color: var(--text-dark);
+        }
+
+        .install-dismiss:hover {
+            background: #D0C5BC;
+        }
+
+        .install-prompt-close {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        .install-prompt-steps {
+            background: var(--cream);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            display: none;
+        }
+
+        .install-prompt-steps.show {
+            display: block;
+        }
+
+        .install-prompt-steps p {
+            margin: 4px 0;
+        }
     </style>
 </head>
 <body>
@@ -947,7 +1062,6 @@
     <div class="notice-banner">
         Advance orders must be placed at least 2 days before your pickup date
         <span>Order Early!</span>
-        <button id="installBtn" onclick="installApp()" style="display:none;background:#8B4513;color:#fff;border:none;padding:5px 12px;border-radius:15px;margin-left:10px;cursor:pointer;font-size:0.75rem;font-weight:600;">📲 Install App</button>
     </div>
 
     <!-- Navigation Tabs -->
@@ -1206,6 +1320,26 @@
             <div class="modal-details" id="modalDetails"></div>
             <p class="modal-message" style="font-size: 0.85rem;">We'll have your order ready for pickup. See you soon!</p>
             <button class="modal-btn" onclick="closeModal()">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Install App Prompt -->
+    <div class="install-prompt" id="installPrompt">
+        <button class="install-prompt-close" onclick="dismissInstall()">&times;</button>
+        <div class="install-prompt-header">
+            <img src="bakery.jpg" alt="Logo" class="install-prompt-logo" onerror="this.style.display='none'">
+            <div class="install-prompt-info">
+                <h4>What the Loaf?!</h4>
+                <p>Install app for faster ordering</p>
+            </div>
+        </div>
+        <div class="install-prompt-btns">
+            <button class="install-accept" onclick="handleInstall()">Install</button>
+            <button class="install-dismiss" onclick="dismissInstall()">Not now</button>
+        </div>
+        <div class="install-prompt-steps" id="installSteps">
+            <p><strong>How to install:</strong></p>
+            <p id="installInstruction"></p>
         </div>
     </div>
 
@@ -1633,28 +1767,62 @@
 
         // PWA Install Prompt
         let deferredPrompt;
+        let installDismissed = sessionStorage.getItem('installDismissed');
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            document.getElementById('installBtn').style.display = 'inline-block';
+            if (!installDismissed) {
+                setTimeout(() => {
+                    document.getElementById('installPrompt').classList.add('show');
+                }, 3000);
+            }
         });
 
-        function installApp() {
-            if (!deferredPrompt) {
-                alert('To install:\n\nChrome: 3 dots menu → "Install What the Loaf?!"\nEdge: 3 dots menu → "Apps" → "Install this site as an app"\n\nMake sure you are not in Incognito mode.');
-                return;
-            }
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.then((choiceResult) => {
-                if (choiceResult.outcome === 'accepted') {
-                    document.getElementById('installBtn').style.display = 'none';
+        // If browser doesn't support beforeinstallprompt, show manual instructions
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                if (!deferredPrompt && !installDismissed && !window.matchMedia('(display-mode: standalone)').matches) {
+                    document.getElementById('installPrompt').classList.add('show');
+                    document.getElementById('installInstruction').textContent = getManualInstallText();
+                    document.getElementById('installSteps').classList.add('show');
                 }
-                deferredPrompt = null;
-            });
+            }, 3000);
+        });
+
+        function getManualInstallText() {
+            const isAndroid = /android/i.test(navigator.userAgent);
+            const isIOS = /iphone|ipad/i.test(navigator.userAgent);
+            const isEdge = /Edg/i.test(navigator.userAgent);
+
+            if (isAndroid) return 'Tap the 3 dots menu → "Install app" or "Add to Home screen"';
+            if (isIOS) return 'Tap the Share button (square with arrow) → "Add to Home Screen"';
+            if (isEdge) return 'Click 3 dots → "Apps" → "Install this site as an app"';
+            return 'Click the 3 dots menu → "Install What the Loaf?!" or look for the install icon in the address bar';
+        }
+
+        function handleInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        document.getElementById('installPrompt').classList.remove('show');
+                    }
+                    deferredPrompt = null;
+                });
+            } else {
+                document.getElementById('installSteps').classList.toggle('show');
+            }
+        }
+
+        function dismissInstall() {
+            document.getElementById('installPrompt').classList.remove('show');
+            installDismissed = true;
+            sessionStorage.setItem('installDismissed', 'true');
         }
 
         window.addEventListener('appinstalled', () => {
-            document.getElementById('installBtn').style.display = 'none';
+            document.getElementById('installPrompt').classList.remove('show');
             deferredPrompt = null;
         });
     </script>
