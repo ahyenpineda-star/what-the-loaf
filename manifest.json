@@ -2,7 +2,7 @@
     "name": "What the Loaf?! - Advance Orders",
     "short_name": "What the Loaf?!",
     "description": "Freshly Baked Happiness - Order your favorite breads and donuts online!",
-    "start_url": "/",
+    "start_url": "./",
     "display": "standalone",
     "background_color": "#FFFDF7",
     "theme_color": "#8B4513",
@@ -12,16 +12,16 @@
             "src": "bakery.jpg",
             "sizes": "192x192",
             "type": "image/jpeg",
-            "purpose": "any maskable"
+            "purpose": "any"
         },
         {
             "src": "bakery.jpg",
             "sizes": "512x512",
             "type": "image/jpeg",
-            "purpose": "any maskable"
+            "purpose": "any"
         }
     ],
     "categories": ["food", "shopping"],
     "lang": "en",
-    "scope": "/"
+    "scope": "./"
 }
