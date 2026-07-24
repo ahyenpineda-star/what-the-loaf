@@ -947,6 +947,7 @@
     <div class="notice-banner">
         Advance orders must be placed at least 2 days before your pickup date
         <span>Order Early!</span>
+        <button id="installBtn" onclick="installApp()" style="display:none;background:#8B4513;color:#fff;border:none;padding:5px 12px;border-radius:15px;margin-left:10px;cursor:pointer;font-size:0.75rem;font-weight:600;">📲 Install App</button>
     </div>
 
     <!-- Navigation Tabs -->
@@ -1629,6 +1630,33 @@
                     .catch(err => console.log('Service Worker failed:', err));
             });
         }
+
+        // PWA Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installBtn').style.display = 'inline-block';
+        });
+
+        function installApp() {
+            if (!deferredPrompt) {
+                alert('To install:\n\nChrome: 3 dots menu → "Install What the Loaf?!"\nEdge: 3 dots menu → "Apps" → "Install this site as an app"\n\nMake sure you are not in Incognito mode.');
+                return;
+            }
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    document.getElementById('installBtn').style.display = 'none';
+                }
+                deferredPrompt = null;
+            });
+        }
+
+        window.addEventListener('appinstalled', () => {
+            document.getElementById('installBtn').style.display = 'none';
+            deferredPrompt = null;
+        });
     </script>
 </body>
 </html>
