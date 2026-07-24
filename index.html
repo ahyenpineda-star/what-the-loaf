@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What the Loaf?! - Advance Orders</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --primary-dark: #6B3410;
+            --primary-light: #D2691E;
+            --accent: #FFD700;
+            --accent-light: #FFF3B0;
+            --cream: #FFF8DC;
+            --warm-white: #FFFDF7;
+            --text-dark: #3E2723;
+            --text-light: #6D4C41;
+            --card-bg: #FFFAF0;
+            --shadow: rgba(139, 69, 19, 0.15);
+            --gradient: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #FF8C00 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--warm-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Decorative grain pattern overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238B4513' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            background: var(--gradient);
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 60%);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -20px); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .logo-container img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            object-fit: cover;
+            background: var(--cream);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .brand-tagline {
+            color: var(--accent-light);
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        /* Notice Banner */
+        .notice-banner {
+            background: linear-gradient(90deg, var(--accent), #FFA500);
+            color: var(--text-dark);
+            text-align: center;
+            padding: 12px 20px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .notice-banner span {
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+            display: inline-block;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background: var(--cream);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        .nav-tab {
+            padding: 10px 28px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab:hover, .nav-tab.active {
+            background: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(139, 69, 19, 0.25);
+            border-color: var(--accent);
+        }
+
+        .menu-card-header {
+            background: var(--gradient);
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .menu-card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 15px solid var(--primary-dark);
+        }
+
+        .menu-emoji {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .menu-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .menu-card-body {
+            padding: 30px 25px 25px;
+            text-align: center;
+        }
+
+        .menu-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .menu-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .menu-unit {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .menu-card-body .btn-add {
+            width: 100%;
+            padding: 12px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .menu-card-body .btn-add:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px var(--shadow);
+        }
+
+        .menu-card-body .btn-add:active {
+            transform: scale(0.98);
+        }
+
+        /* Quantity Controls in Menu Card */
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .qty-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        /* Order Section */
+        .order-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .order-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .order-form-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E0D5CC;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            background: #fff;
+            color: var(--text-dark);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .date-hint {
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Cart Summary */
+        .cart-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 8px 30px var(--shadow);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+
+        .cart-empty-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #E0D5CC;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .cart-item-details {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+            margin: 0 15px;
+            white-space: nowrap;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #E53935;
+            cursor: pointer;
+            font-size: 1.3rem;
+            padding: 5px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .cart-item-remove:hover {
+            background: rgba(229, 57, 53, 0.1);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 3px solid var(--primary);
+        }
+
+        .cart-total-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .cart-total-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px var(--shadow);
+        }
+
+        .btn-checkout:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Badge */
+        .cart-badge {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 25px rgba(139, 69, 19, 0.4);
+            cursor: pointer;
+            z-index: 200;
+            transition: all 0.3s ease;
+            border: 3px solid var(--accent);
+        }
+
+        .cart-badge:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-badge-icon {
+            font-size: 1.6rem;
+        }
+
+        .cart-badge-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #E53935;
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .cart-badge-count.hidden {
+            display: none;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--warm-white);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalIn 0.4s ease;
+        }
+
+        @keyframes modalIn {
+            from { transform: scale(0.8) translateY(30px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .modal-message {
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .modal-order-id {
+            background: var(--accent-light);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin: 15px 0;
+            display: inline-block;
+        }
+
+        .modal-details {
+            text-align: left;
+            background: var(--cream);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .modal-details p {
+            margin: 5px 0;
+        }
+
+        .modal-btn {
+            padding: 12px 40px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--cream);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .brand-name {
+                font-size: 1.8rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+
+            .cart-badge {
+                bottom: 20px;
+                right: 20px;
+                width: 52px;
+                height: 52px;
+            }
+        }
+
+        /* Added to cart animation */
+        @keyframes addedPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 215, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 215, 0, 0); }
+        }
+
+        .pulse {
+            animation: addedPulse 0.6s ease;
+        }
+
+        /* Pickup time styles */
+        .pickup-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .pickup-option {
+            padding: 10px;
+            border: 2px solid #E0D5CC;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+        }
+
+        .pickup-option:hover,
+        .pickup-option.selected {
+            border-color: var(--primary);
+            background: rgba(139, 69, 19, 0.05);
+        }
+
+        .pickup-option.selected {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .pickup-option .time {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="bakery.jpg" alt="What the Loaf?! Logo" onerror="this.style.display='none'">
+            </div>
+            <h1 class="brand-name">What the Loaf?!</h1>
+            <p class="brand-tagline">Freshly Baked Happiness</p>
+        </div>
+    </header>
+
+    <!-- Notice Banner -->
+    <div class="notice-banner">
+        Advance orders must be placed at least 2 days before your pickup date
+        <span>Order Early!</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" onclick="showSection('menu')">Our Menu</button>
+        <button class="nav-tab" onclick="showSection('order')">Place Order</button>
+    </nav>
+
+    <!-- Menu Section -->
+    <section id="menu-section" class="section active">
+        <h2 class="section-title">Our Signature Bakes</h2>
+        <p class="section-subtitle">Handcrafted with love, baked to perfection</p>
+
+        <div class="menu-grid">
+            <!-- Chicken Asado Roll -->
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-emoji">🍞</span>
+                    <h3 class="menu-name">Chicken Asado Roll</h3>
+                </div>
+                <div class="menu-card-body">
+                    <p class="menu-description">Savory chicken asado wrapped in soft, fluffy bread rolls. Perfect for sharing!</p>
+                    <div class="menu-price">₱110</div>
+                    <span class="menu-unit">per box (6 pcs)</span>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty('chicken-asado', -1)">-</button>
+                        <span class="qty-display" id="qty-chicken-asado">1</span>
+                        <button class="qty-btn" onclick="changeQty('chicken-asado', 1)">+</button>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('chicken-asado')">🛒 Add to Order</button>
+                </div>
+            </div>
+
+            <!-- Cheese Bread -->
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-emoji">🧀</span>
+                    <h3 class="menu-name">Cheese Bread</h3>
+                </div>
+                <div class="menu-card-body">
+                    <p class="menu-description">Soft bread loaded with creamy, melted cheese. A crowd favorite!</p>
+                    <div class="menu-price">₱100</div>
+                    <span class="menu-unit">per box</span>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty('cheese-bread', -1)">-</button>
+                        <span class="qty-display" id="qty-cheese-bread">1</span>
+                        <button class="qty-btn" onclick="changeQty('cheese-bread', 1)">+</button>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('cheese-bread')">🛒 Add to Order</button>
+                </div>
+            </div>
+
+            <!-- Pork Floss Bun -->
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-emoji">🥩</span>
+                    <h3 class="menu-name">Pork Floss Bun</h3>
+                </div>
+                <div class="menu-card-body">
+                    <p class="menu-description">Fluffy bun topped with savory pork floss. An Asian bakery classic!</p>
+                    <div class="menu-price">₱110</div>
+                    <span class="menu-unit">per box (5 pcs)</span>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty('pork-floss', -1)">-</button>
+                        <span class="qty-display" id="qty-pork-floss">1</span>
+                        <button class="qty-btn" onclick="changeQty('pork-floss', 1)">+</button>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('pork-floss')">🛒 Add to Order</button>
+                </div>
+            </div>
+
+            <!-- Milky Cheesy Donut -->
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-emoji">🍩</span>
+                    <h3 class="menu-name">Milky Chizy Donut</h3>
+                </div>
+                <div class="menu-card-body">
+                    <p class="menu-description">Soft, milky donuts with a cheesy twist. Sweet and savory in every bite!</p>
+                    <div class="menu-price">₱100</div>
+                    <span class="menu-unit">per box (10 pcs)</span>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty('milky-donut', -1)">-</button>
+                        <span class="qty-display" id="qty-milky-donut">1</span>
+                        <button class="qty-btn" onclick="changeQty('milky-donut', 1)">+</button>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('milky-donut')">🛒 Add to Order</button>
+                </div>
+            </div>
+
+            <!-- Cinnamon Sugar Cheesy Donut -->
+            <div class="menu-card">
+                <div class="menu-card-header">
+                    <span class="menu-emoji">✨</span>
+                    <h3 class="menu-name">Cinnamon Sugar Chizy Donut</h3>
+                </div>
+                <div class="menu-card-body">
+                    <p class="menu-description">Donuts coated in cinnamon sugar with a rich cheesy filling. Irresistible!</p>
+                    <div class="menu-price">₱100</div>
+                    <span class="menu-unit">per box</span>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty('cinnamon-donut', -1)">-</button>
+                        <span class="qty-display" id="qty-cinnamon-donut">1</span>
+                        <button class="qty-btn" onclick="changeQty('cinnamon-donut', 1)">+</button>
+                    </div>
+                    <button class="btn-add" onclick="addToCart('cinnamon-donut')">🛒 Add to Order</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order-section" class="section">
+        <h2 class="section-title">Place Your Advance Order</h2>
+        <p class="section-subtitle">Complete the form below to reserve your freshly baked goods</p>
+
+        <div class="order-container">
+            <!-- Order Form -->
+            <div class="order-form-card">
+                <h3 class="form-title">📋 Your Details</h3>
+
+                <div class="form-group">
+                    <label for="customerName">Full Name *</label>
+                    <input type="text" id="customerName" placeholder="Juan Dela Cruz" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" placeholder="09XX XXX XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email (optional)</label>
+                        <input type="email" id="customerEmail" placeholder="your@email.com">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pickupDate">Pickup Date *</label>
+                    <input type="date" id="pickupDate" required>
+                    <p class="date-hint" id="dateHint"></p>
+                </div>
+
+                <div class="form-group">
+                    <label>Pickup Time *</label>
+                    <div class="pickup-options">
+                        <div class="pickup-option selected" onclick="selectPickup(this, '8:00 AM - 10:00 AM')">
+                            <div class="time">8:00 - 10:00 AM</div>
+                            <div>Early Bird</div>
+                        </div>
+                        <div class="pickup-option" onclick="selectPickup(this, '10:00 AM - 12:00 PM')">
+                            <div class="time">10:00 - 12:00 PM</div>
+                            <div>Midday</div>
+                        </div>
+                        <div class="pickup-option" onclick="selectPickup(this, '1:00 PM - 3:00 PM')">
+                            <div class="time">1:00 - 3:00 PM</div>
+                            <div>Afternoon</div>
+                        </div>
+                        <div class="pickup-option" onclick="selectPickup(this, '3:00 PM - 5:00 PM')">
+                            <div class="time">3:00 - 5:00 PM</div>
+                            <div>Late Pick</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialInstructions">Special Instructions (optional)</label>
+                    <textarea id="specialInstructions" placeholder="Any special requests or notes..."></textarea>
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-card">
+                <h3 class="form-title">🛒 Order Summary</h3>
+
+                <div id="cartContent">
+                    <div class="cart-empty">
+                        <span class="cart-empty-icon">🧺</span>
+                        <p>Your cart is empty</p>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">Go to Menu to add items</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Cart Badge -->
+    <div class="cart-badge" onclick="showSection('order')">
+        <span class="cart-badge-icon">🛒</span>
+        <span class="cart-badge-count hidden" id="cartBadgeCount">0</span>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-icon">🎉</div>
+            <h3 class="modal-title">Order Placed!</h3>
+            <p class="modal-message">Thank you for ordering from</p>
+            <p class="modal-message" style="font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--primary); font-weight: 700;">What the Loaf?!</p>
+            <div class="modal-order-id" id="modalOrderId"></div>
+            <div class="modal-details" id="modalDetails"></div>
+            <p class="modal-message" style="font-size: 0.85rem;">We'll have your order ready for pickup. See you soon!</p>
+            <button class="modal-btn" onclick="closeModal()">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-brand">What the Loaf?!</p>
+        <p>Freshly Baked Happiness &copy; 2026</p>
+    </footer>
+
+    <script>
+        // Menu data
+        const menuItems = {
+            'chicken-asado': {
+                name: 'Chicken Asado Roll',
+                price: 110,
+                unit: 'per box (6 pcs)',
+                emoji: '🍞'
+            },
+            'cheese-bread': {
+                name: 'Cheese Bread',
+                price: 100,
+                unit: 'per box',
+                emoji: '🧀'
+            },
+            'pork-floss': {
+                name: 'Pork Floss Bun',
+                price: 110,
+                unit: 'per box (5 pcs)',
+                emoji: '🥩'
+            },
+            'milky-donut': {
+                name: 'Milky Chizy Donut',
+                price: 100,
+                unit: 'per box (10 pcs)',
+                emoji: '🍩'
+            },
+            'cinnamon-donut': {
+                name: 'Cinnamon Sugar Chizy Donut',
+                price: 100,
+                unit: 'per box',
+                emoji: '✨'
+            }
+        };
+
+        // Cart state
+        let cart = {};
+        let quantities = {};
+        let selectedPickupTime = '8:00 AM - 10:00 AM';
+
+        // Initialize quantities
+        Object.keys(menuItems).forEach(key => {
+            quantities[key] = 1;
+        });
+
+        // Set minimum pickup date (2 days from now)
+        function setMinDate() {
+            const today = new Date();
+            const minDate = new Date(today);
+            minDate.setDate(today.getDate() + 2);
+
+            const dateInput = document.getElementById('pickupDate');
+            dateInput.min = minDate.toISOString().split('T')[0];
+
+            const maxDate = new Date(today);
+            maxDate.setDate(today.getDate() + 30);
+            dateInput.max = maxDate.toISOString().split('T')[0];
+
+            updateDateHint();
+        }
+
+        function updateDateHint() {
+            const today = new Date();
+            const minDate = new Date(today);
+            minDate.setDate(today.getDate() + 2);
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('dateHint').textContent =
+                `Earliest pickup: ${minDate.toLocaleDateString('en-US', options)}`;
+        }
+
+        document.getElementById('pickupDate').addEventListener('change', updateDateHint);
+
+        // Section navigation
+        function showSection(section) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+
+            document.getElementById(`${section}-section`).classList.add('active');
+            event.target.classList.add('active');
+
+            if (section === 'order') {
+                renderCart();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Quantity controls
+        function changeQty(itemId, delta) {
+            quantities[itemId] = Math.max(1, (quantities[itemId] || 1) + delta);
+            document.getElementById(`qty-${itemId}`).textContent = quantities[itemId];
+        }
+
+        // Add to cart
+        function addToCart(itemId) {
+            const qty = quantities[itemId] || 1;
+
+            if (cart[itemId]) {
+                cart[itemId].qty += qty;
+            } else {
+                cart[itemId] = {
+                    ...menuItems[itemId],
+                    qty: qty
+                };
+            }
+
+            quantities[itemId] = 1;
+            document.getElementById(`qty-${itemId}`).textContent = 1;
+
+            updateBadge();
+
+            // Pulse animation on badge
+            const badge = document.querySelector('.cart-badge');
+            badge.classList.remove('pulse');
+            void badge.offsetWidth;
+            badge.classList.add('pulse');
+        }
+
+        // Remove from cart
+        function removeFromCart(itemId) {
+            delete cart[itemId];
+            updateBadge();
+            renderCart();
+        }
+
+        // Update quantity in cart
+        function updateCartQty(itemId, delta) {
+            if (cart[itemId]) {
+                cart[itemId].qty += delta;
+                if (cart[itemId].qty <= 0) {
+                    removeFromCart(itemId);
+                    return;
+                }
+            }
+            renderCart();
+            updateBadge();
+        }
+
+        // Update badge
+        function updateBadge() {
+            const totalItems = Object.values(cart).reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('cartBadgeCount');
+
+            if (totalItems > 0) {
+                badge.textContent = totalItems;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Calculate total
+        function getTotal() {
+            return Object.values(cart).reduce((sum, item) => sum + (item.price * item.qty), 0);
+        }
+
+        // Render cart
+        function renderCart() {
+            const cartContent = document.getElementById('cartContent');
+            const items = Object.entries(cart);
+
+            if (items.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="cart-empty">
+                        <span class="cart-empty-icon">🧺</span>
+                        <p>Your cart is empty</p>
+                        <p style="font-size: 0.85rem; margin-top: 5px;">Go to Menu to add items</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            items.forEach(([id, item]) => {
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.emoji} ${item.name}</div>
+                            <div class="cart-item-details">
+                                <button onclick="updateCartQty('${id}', -1)" style="background:none;border:1px solid #ccc;border-radius:4px;padding:2px 8px;cursor:pointer;font-size:0.8rem;">-</button>
+                                <strong>${item.qty}</strong>
+                                <button onclick="updateCartQty('${id}', 1)" style="background:none;border:1px solid #ccc;border-radius:4px;padding:2px 8px;cursor:pointer;font-size:0.8rem;">+</button>
+                                × ₱${item.price} ${item.unit}
+                            </div>
+                        </div>
+                        <div class="cart-item-price">₱${item.price * item.qty}</div>
+                        <button class="cart-item-remove" onclick="removeFromCart('${id}')">✕</button>
+                    </div>
+                `;
+            });
+
+            html += `
+                <div class="cart-total">
+                    <span class="cart-total-label">Total</span>
+                    <span class="cart-total-amount">₱${getTotal()}</span>
+                </div>
+                <button class="btn-checkout" onclick="placeOrder()">Place Advance Order</button>
+            `;
+
+            cartContent.innerHTML = html;
+        }
+
+        // Pickup time selection
+        function selectPickup(element, time) {
+            document.querySelectorAll('.pickup-option').forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedPickupTime = time;
+        }
+
+        // Place order
+        function placeOrder() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const pickupDate = document.getElementById('pickupDate').value;
+            const instructions = document.getElementById('specialInstructions').value.trim();
+
+            // Validation
+            if (!name) {
+                alert('Please enter your full name.');
+                return;
+            }
+            if (!phone) {
+                alert('Please enter your phone number.');
+                return;
+            }
+            if (!pickupDate) {
+                alert('Please select a pickup date.');
+                return;
+            }
+
+            // Check 2-day advance rule
+            const selected = new Date(pickupDate);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const minDate = new Date(today);
+            minDate.setDate(today.getDate() + 2);
+
+            if (selected < minDate) {
+                alert('Pickup date must be at least 2 days from today.');
+                return;
+            }
+
+            if (Object.keys(cart).length === 0) {
+                alert('Please add items to your cart before placing an order.');
+                return;
+            }
+
+            // Generate order ID
+            const orderId = 'WTL-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substr(2, 3).toUpperCase();
+
+            // Format date
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = selected.toLocaleDateString('en-US', dateOptions);
+
+            // Build order details
+            let orderItems = '';
+            Object.values(cart).forEach(item => {
+                orderItems += `<p>${item.emoji} ${item.name} × ${item.qty} — ₱${item.price * item.qty}</p>`;
+            });
+
+            document.getElementById('modalOrderId').textContent = `Order #${orderId}`;
+            document.getElementById('modalDetails').innerHTML = `
+                <p><strong>Customer:</strong> ${name}</p>
+                <p><strong>Phone:</strong> ${phone}</p>
+                <p><strong>Pickup:</strong> ${formattedDate}</p>
+                <p><strong>Time:</strong> ${selectedPickupTime}</p>
+                <hr style="border:none;border-top:1px dashed #ccc;margin:10px 0;">
+                ${orderItems}
+                <hr style="border:none;border-top:1px dashed #ccc;margin:10px 0;">
+                <p style="font-size:1.1rem;"><strong>Total: ₱${getTotal()}</strong></p>
+                ${instructions ? `<p style="margin-top:8px;"><em>Note: ${instructions}</em></p>` : ''}
+            `;
+
+            document.getElementById('successModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+
+            // Reset everything
+            cart = {};
+            Object.keys(menuItems).forEach(key => quantities[key] = 1);
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerEmail').value = '';
+            document.getElementById('pickupDate').value = '';
+            document.getElementById('specialInstructions').value = '';
+            document.querySelectorAll('.qty-display').forEach(el => el.textContent = '1');
+
+            updateBadge();
+            renderCart();
+            showSection('menu');
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-tab')[0].classList.add('active');
+        }
+
+        // Initialize
+        setMinDate();
+    </script>
+</body>
+</html>
