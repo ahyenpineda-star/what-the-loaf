@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>What the Loaf?! - Advance Orders</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <style>
         :root {
             --primary: #8B4513;
@@ -797,6 +798,45 @@
             font-weight: 700;
             font-size: 0.95rem;
         }
+
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--cream);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
     </style>
 </head>
 <body>
@@ -1007,6 +1047,12 @@
         <span class="cart-badge-count hidden" id="cartBadgeCount">0</span>
     </div>
 
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Placing your order...</div>
+    </div>
+
     <!-- Success Modal -->
     <div class="modal-overlay" id="successModal">
         <div class="modal">
@@ -1028,6 +1074,25 @@
     </footer>
 
     <script>
+        // ============================================================
+        // CONFIGURATION - Fill these in after setting up services
+        // ============================================================
+
+        // EmailJS config (sign up at https://www.emailjs.com/)
+        const EMAILJS_PUBLIC_KEY = 'YOUR_EMAILJS_PUBLIC_KEY';
+        const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+        const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+
+        // Google Sheets config (create a Google Apps Script web app)
+        const GOOGLE_SHEETS_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL';
+
+        // ============================================================
+
+        // Initialize EmailJS
+        if (EMAILJS_PUBLIC_KEY !== 'YOUR_EMAILJS_PUBLIC_KEY') {
+            emailjs.init(EMAILJS_PUBLIC_KEY);
+        }
+
         // Menu data
         const menuItems = {
             'chicken-asado': {
@@ -1138,7 +1203,6 @@
 
             updateBadge();
 
-            // Pulse animation on badge
             const badge = document.querySelector('.cart-badge');
             badge.classList.remove('pulse');
             void badge.offsetWidth;
@@ -1236,28 +1300,75 @@
             selectedPickupTime = time;
         }
 
+        // Send email notification via EmailJS
+        async function sendEmailNotification(orderId, name, phone, pickupDate, formattedDate, orderItemsText, total, instructions) {
+            if (EMAILJS_PUBLIC_KEY === 'YOUR_EMAILJS_PUBLIC_KEY') {
+                console.log('EmailJS not configured yet - skipping email');
+                return;
+            }
+
+            try {
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+                    order_id: orderId,
+                    customer_name: name,
+                    customer_phone: phone,
+                    pickup_date: formattedDate,
+                    pickup_time: selectedPickupTime,
+                    order_items: orderItemsText,
+                    total_amount: '₱' + total,
+                    special_instructions: instructions || 'None',
+                    order_date: new Date().toLocaleString()
+                });
+                console.log('Email sent successfully');
+            } catch (err) {
+                console.error('Email failed:', err);
+            }
+        }
+
+        // Save order to Google Sheets
+        async function saveToGoogleSheets(orderId, name, phone, email, pickupDate, formattedDate, orderItemsText, total, instructions) {
+            if (GOOGLE_SHEETS_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL') {
+                console.log('Google Sheets not configured yet - skipping');
+                return;
+            }
+
+            try {
+                await fetch(GOOGLE_SHEETS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        orderId,
+                        customerName: name,
+                        phone,
+                        email: email || 'N/A',
+                        pickupDate: formattedDate,
+                        pickupTime: selectedPickupTime,
+                        items: orderItemsText,
+                        total: '₱' + total,
+                        instructions: instructions || 'None',
+                        orderDate: new Date().toLocaleString()
+                    })
+                });
+                console.log('Saved to Google Sheets');
+            } catch (err) {
+                console.error('Sheets save failed:', err);
+            }
+        }
+
         // Place order
-        function placeOrder() {
+        async function placeOrder() {
             const name = document.getElementById('customerName').value.trim();
             const phone = document.getElementById('customerPhone').value.trim();
+            const email = document.getElementById('customerEmail').value.trim();
             const pickupDate = document.getElementById('pickupDate').value;
             const instructions = document.getElementById('specialInstructions').value.trim();
 
             // Validation
-            if (!name) {
-                alert('Please enter your full name.');
-                return;
-            }
-            if (!phone) {
-                alert('Please enter your phone number.');
-                return;
-            }
-            if (!pickupDate) {
-                alert('Please select a pickup date.');
-                return;
-            }
+            if (!name) { alert('Please enter your full name.'); return; }
+            if (!phone) { alert('Please enter your phone number.'); return; }
+            if (!pickupDate) { alert('Please select a pickup date.'); return; }
 
-            // Check 2-day advance rule
             const selected = new Date(pickupDate);
             const today = new Date();
             today.setHours(0, 0, 0, 0);
@@ -1281,12 +1392,30 @@
             const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
             const formattedDate = selected.toLocaleDateString('en-US', dateOptions);
 
-            // Build order details
-            let orderItems = '';
+            // Build order items text for email/sheets
+            let orderItemsText = '';
+            let orderItemsHtml = '';
             Object.values(cart).forEach(item => {
-                orderItems += `<p>${item.emoji} ${item.name} × ${item.qty} — ₱${item.price * item.qty}</p>`;
+                const line = `${item.name} x${item.qty} - ₱${item.price * item.qty}`;
+                orderItemsText += line + '\n';
+                orderItemsHtml += `<p>${item.emoji} ${item.name} × ${item.qty} — ₱${item.price * item.qty}</p>`;
             });
 
+            const total = getTotal();
+
+            // Show loading
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            // Send email and save to sheets in parallel
+            await Promise.all([
+                sendEmailNotification(orderId, name, phone, pickupDate, formattedDate, orderItemsText.trim(), total, instructions),
+                saveToGoogleSheets(orderId, name, phone, email, pickupDate, formattedDate, orderItemsText.trim(), total, instructions)
+            ]);
+
+            // Hide loading
+            document.getElementById('loadingOverlay').classList.remove('active');
+
+            // Show success modal
             document.getElementById('modalOrderId').textContent = `Order #${orderId}`;
             document.getElementById('modalDetails').innerHTML = `
                 <p><strong>Customer:</strong> ${name}</p>
@@ -1294,9 +1423,9 @@
                 <p><strong>Pickup:</strong> ${formattedDate}</p>
                 <p><strong>Time:</strong> ${selectedPickupTime}</p>
                 <hr style="border:none;border-top:1px dashed #ccc;margin:10px 0;">
-                ${orderItems}
+                ${orderItemsHtml}
                 <hr style="border:none;border-top:1px dashed #ccc;margin:10px 0;">
-                <p style="font-size:1.1rem;"><strong>Total: ₱${getTotal()}</strong></p>
+                <p style="font-size:1.1rem;"><strong>Total: ₱${total}</strong></p>
                 ${instructions ? `<p style="margin-top:8px;"><em>Note: ${instructions}</em></p>` : ''}
             `;
 
@@ -1307,7 +1436,6 @@
         function closeModal() {
             document.getElementById('successModal').classList.remove('active');
 
-            // Reset everything
             cart = {};
             Object.keys(menuItems).forEach(key => quantities[key] = 1);
             document.getElementById('customerName').value = '';
