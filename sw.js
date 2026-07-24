@@ -1,9 +1,11 @@
-const CACHE_NAME = 'what-the-loaf-v1';
+const CACHE_NAME = 'what-the-loaf-v2';
 const urlsToCache = [
     '/what-the-loaf/',
     '/what-the-loaf/index.html',
     '/what-the-loaf/bakery.jpg',
-    '/what-the-loaf/manifest.json'
+    '/what-the-loaf/manifest.json',
+    '/what-the-loaf/icon-192.png',
+    '/what-the-loaf/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
